@@ -1,0 +1,7 @@
+services:
+  sahaya-vaani:
+    build: .
+    container_name: sahaya-vaani-app
+    ports:
+      - "3000:80"
+    restart: unless-stopped
