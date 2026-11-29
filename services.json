@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "disclaimer": "Sample bill data is fictional for demonstration. Official links point to verified public utility portals. Always confirm local office timings before visiting."
+  },
+  "categories": [
+    {
+      "id": "utilities",
+      "label_en": "Infrastructure & Essential Utilities",
+      "label_te": "మౌలిక సదుపాయాలు & విద్యుత్/నీరు",
+      "label_hi": "बुनियादी ढांचा और बिजली/पानी",
+      "status": "active",
+      "keywords": ["current", "bill", "electricity", "meter", "power", "bijli", "కరెంట్", "బిల్లు", "విద్యుత్", "మీటర్", "बिजली", "बिल", "water", "నీరు", "पानी"]
+    },
+    {
+      "id": "certificates",
+      "label_en": "Certificates & Vital Records",
+      "label_te": "ధృవపత్రాలు (ఆదాయ/కుల/జనన)",
+      "label_hi": "प्रमाण पत्र और दस्तावेज़",
+      "status": "upcoming",
+      "keywords": ["income", "caste", "certificate", "birth", "scholarship", "ఆదాయం", "సర్టిఫికేట్", "प्रमाण", "आय"]
+    },
+    {
+      "id": "welfare",
+      "label_en": "Welfare & Social Security",
+      "label_te": "సంక్షేమ పథకాలు & పెన్షన్",
+      "label_hi": "कल्याण योजनाएं और पेंशन",
+      "status": "upcoming",
+      "keywords": ["pension", "scheme", "widow", "ration", "పెన్షన్", "పథకం", "రేషన్", "पेंशन", "योजना"]
+    },
+    {
+      "id": "land",
+      "label_en": "Property, Land & Local Taxes",
+      "label_te": "భూమి రికార్డులు & పన్నులు",
+      "label_hi": "भूमि रिकॉर्ड और कर",
+      "status": "upcoming",
+      "keywords": ["land", "property", "mutation", "tax", "భూమి", "పట్టా", "पट्टा", "जमीन"]
+    },
+    {
+      "id": "identity",
+      "label_en": "Transport & Identity Documents",
+      "label_te": "గుర్తింపు పత్రాలు & రవాణా",
+      "label_hi": "पहचान पत्र और परिवहन",
+      "status": "upcoming",
+      "keywords": ["name", "correction", "license", "voter", "గుర్తింపు", "పేరు", "नाम", "लाइसेंस"]
+    },
+    {
+      "id": "grievances",
+      "label_en": "Grievances, Transparency & Public Rights",
+      "label_te": "ఫిర్యాదులు & పౌర హక్కులు",
+      "label_hi": "शिकायत और नागरिक अधिकार",
+      "status": "upcoming",
+      "keywords": ["delay", "rti", "complaint", "office", "ఫిర్యాదు", "ఆలస్యం", "शिकायत", "देरी"]
+    }
+  ],
+  "utilities": {
+    "apspdcl": {
+      "name": "APSPDCL (Southern Power Distribution Company of AP Ltd.)",
+      "region": "Andhra Pradesh",
+      "helpline": "1912",
+      "portal_url": "https://www.apspdcl.in/",
+      "grievance_channel": "APSPDCL Consumer Grievance Portal / Nearest ERO (Electricity Revenue Office)",
+      "office_name": "Assistant Engineer (Operation) / Electricity Revenue Office (ERO)",
+      "verified_fees": "₹0 for billing dispute filing; meter-testing fee applies only if a physical lab test is requested per APERC tariff schedule.",
+      "published_timeline": "Standard billing complaints are typically reviewed within 7 working days (up to 15 days if meter inspection is required).",
+      "documents_required": [
+        "Copy of current disputed electricity bill",
+        "Copy of previous 2 months' electricity bills for usage comparison",
+        "Clear photograph of current electricity meter showing reading and meter number",
+        "Any government photo ID of the consumer or representative"
+      ],
+      "possible_causes": {
+        "en": [
+          "Meter reading entry error (extra digit or misread decimal)",
+          "Accumulated / provisional billing after an earlier door-lock estimate",
+          "Tariff slab jump caused by higher units crossing into a higher per-unit rate",
+          "Faulty meter or internal wiring leakage (requires official meter check)"
+        ],
+        "te": [
+          "మీటర్ రీడింగ్ నమోదులో పొరపాటు జరిగి ఉండవచ్చు",
+          "గత నెలలో డోర్-లాక్ అంచనా బిల్లు వేసి, ఈ నెల కలిపి వేసి ఉండవచ్చు",
+          "యూనిట్లు పెరగడం వల్ల అధిక టారిఫ్ స్లాబ్ వర్తించి ఉండవచ్చు",
+          "మీటర్ లోపం లేదా ఇంట్లో వైరింగ్ లీకేజ్ ఉండవచ్చు (అధికారిక తనిఖీ అవసరం)"
+        ],
+        "hi": [
+          "मीटर रीडिंग दर्ज करने में त्रुटि हो सकती है",
+          "पिछले महीने के अनुमानित बिल का बकाया इस महीने जुड़ा हो सकता है",
+          "यूनिट बढ़ने के कारण उच्च टैरिफ स्लैब लागू हो सकता है",
+          "मीटर खराब होने या वायरिंग लीकेज की संभावना (आधिकारिक जांच आवश्यक)"
+        ]
+      }
+    },
+    "tsspdcl": {
+      "name": "TGSPDCL (Southern Power Distribution Company of Telangana Ltd.)",
+      "region": "Telangana",
+      "helpline": "1912",
+      "portal_url": "https://tgsouthernpower.org/",
+      "grievance_channel": "TGSPDCL Online Complaint Portal / Nearest ERO Office",
+      "office_name": "Assistant Divisional Engineer (ADE) / ERO Counter",
+      "verified_fees": "₹0 for filing a billing revision request.",
+      "published_timeline": "Typically 7–15 working days depending on whether meter inspection is needed.",
+      "documents_required": [
+        "Disputed monthly electricity bill copy",
+        "Previous month bill copy",
+        "Photo of current meter reading",
+        "Consumer phone number for docket SMS"
+      ],
+      "possible_causes": {
+        "en": ["Reading entry mistake", "Provisional bill adjustment", "Higher tariff slab", "Meter accuracy issue"],
+        "te": ["రీడింగ్ నమోదు లోపం", "పాత అంచనా బిల్లు సర్దుబాటు", "అధిక టారిఫ్ స్లాబ్", "మీటర్ లోపం"],
+        "hi": ["रीडिंग प्रविष्टि त्रुटि", "अनुमानित बिल समायोजन", "उच्च टैरिफ स्लैब", "मीटर में खराबी"]
+      }
+    }
+  },
+  "sampleBill": {
+    "isFictional": true,
+    "label": "FICTIONAL SAMPLE BILL (FOR DEMO ONLY)",
+    "providerKey": "apspdcl",
+    "provider": "APSPDCL",
+    "consumerName": "Ramaiah G. (Sample)",
+    "serviceNumber": "AP-DEMO-4821",
+    "locality": "Tirupati Rural, Andhra Pradesh",
+    "billingPeriod": "01 Oct 2026 – 31 Oct 2026",
+    "previousReading": 1420,
+    "currentReading": 1695,
+    "unitsBilled": 275,
+    "amount": 1850,
+    "dueDate": "15 Nov 2026"
+  }
+}
