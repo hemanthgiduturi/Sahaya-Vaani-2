@@ -1,0 +1,26 @@
+name: Verify Docker Compose Startup
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  docker-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and start without .env or API keys
+        run: docker compose up -d --build
+
+      - name: Wait for container and verify port 3000 serves Sahaya Vaani
+        run: |
+          sleep 3
+          curl -fsS http://localhost:3000 | grep -q "Sahaya Vaani"
+          echo "SUCCESS: Sahaya Vaani is live on http://localhost:3000"
+
+      - name: Tear down
+        if: always()
+        run: docker compose down
