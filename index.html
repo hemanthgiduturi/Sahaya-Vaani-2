@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahaya Vaani — India's Voice-First Civic Assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">SV</div>
+        <div>
+          <h1 class="brand-title">Sahaya Vaani</h1>
+          <p class="brand-subtitle" id="header-tagline">Speak in your language. Access your rights.</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <label for="lang-select" class="sr-only">Language</label>
+        <select id="lang-select" class="lang-select" aria-label="Select Language">
+          <option value="te" selected>తెలుగు (Telugu)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="en">English (IN)</option>
+        </select>
+        <button id="btn-reset" class="icon-btn" title="Start Over" aria-label="Start Over">↺</button>
+      </div>
+    </header>
+
+    <!-- Offline / Network Recovery Banner -->
+    <div id="offline-banner" class="banner banner-warn hidden" role="status">
+      <span id="offline-text">Network offline. Your details are safely saved locally.</span>
+      <button id="btn-offline-retry" class="btn-chip-sm">Retry</button>
+    </div>
+
+    <!-- Step Progress Strip -->
+    <nav class="step-strip" aria-label="Progress">
+      <span class="step-dot active" data-step="home">1. Home</span>
+      <span class="step-dot" data-step="conversation">2. Speak</span>
+      <span class="step-dot" data-step="review">3. Review</span>
+      <span class="step-dot" data-step="action">4. Act</span>
+    </nav>
+
+    <!-- Hidden File Input for Camera / Bill Photo -->
+    <input type="file" id="bill-file-input" accept="image/*" capture="environment" class="hidden" />
+
+    <!-- ==================== SCREEN 1: VOICE HOME ==================== -->
+    <main id="screen-home" class="screen active">
+      <section class="greeting-card">
+        <p class="greeting-label" id="home-greeting-label">Spoken Greeting</p>
+        <p class="greeting-text" id="home-greeting-text">“నమస్కారం! మీకు ఏ సహాయం కావాలి?”</p>
+        <p class="greeting-gloss" id="home-greeting-gloss">Hello! How can I help you?</p>
+        <button id="btn-play-greeting" class="btn-outline-sm">🔊 Hear Greeting</button>
+      </section>
+
+      <section class="mic-stage">
+        <button id="btn-home-mic" class="mic-hero" aria-label="Tap to Speak">
+          <span class="mic-icon" aria-hidden="true">🎤</span>
+          <span class="mic-label" id="home-mic-label">మాట్లాడండి</span>
+        </button>
+        <p class="mic-hint" id="home-mic-hint">Tap the microphone and describe your problem naturally — no typing or menus needed.</p>
+      </section>
+
+      <section class="home-actions">
+        <button id="btn-home-camera" class="btn-secondary">
+          📷 <span id="home-cam-label">Photograph / Upload Bill</span>
+        </button>
+        <button id="btn-sample-bill" class="btn-primary">
+          🧾 <span id="home-sample-label">Try Sample High Bill (₹1,850)</span>
+        </button>
+      </section>
+
+      <section class="capability-note">
+        <p class="note-title">Automatic Civic Routing (No Menus Required)</p>
+        <p class="note-body">
+          Speak naturally about <strong>Electricity Bills (Full Live Flow)</strong>, Water, Certificates, Welfare, Land Records, or Grievances. Sahaya Vaani identifies the right department for you.
+        </p>
+        <p class="zero-key-badge">✓ Runs locally with zero API keys · Browser Voice Engine</p>
+      </section>
+    </main>
+
+    <!-- ==================== SCREEN 2: CONVERSATION ==================== -->
+    <main id="screen-conversation" class="screen">
+      <!-- Voice Status + Barge-in Controls -->
+      <div class="status-bar">
+        <div class="status-pill" id="voice-status-pill">
+          <span class="pulse-dot" id="voice-status-dot"></span>
+          <span id="voice-status-text">Ready to listen</span>
+        </div>
+        <div class="audio-controls">
+          <button id="btn-replay-audio" class="btn-chip-sm" aria-label="Replay last response">🔊 Replay</button>
+          <button id="btn-stop-audio" class="btn-chip-sm btn-stop" aria-label="Stop speaking">⏹ Stop</button>
+        </div>
+      </div>
+
+      <!-- Detected Category & Authority Badge -->
+      <div id="intent-badge" class="intent-badge hidden"></div>
+
+      <!-- Noise / Error Recovery Warning -->
+      <div id="noise-banner" class="banner banner-alert hidden" role="alert">
+        <span id="noise-banner-text">⚠️ Too much background noise. Hold phone closer and speak slowly.</span>
+      </div>
+
+      <!-- Extracted Bill Card -->
+      <section id="card-extracted-bill" class="info-card hidden">
+        <div class="card-header">
+          <h2 id="bill-card-title">Extracted Bill Details</h2>
+          <span id="bill-fictional-tag" class="tag-fictional hidden">FICTIONAL SAMPLE</span>
+        </div>
+        <div class="bill-grid" id="bill-card-grid"></div>
+      </section>
+
+      <!-- Bill Comparison Card (Photographed vs Reported Separately) -->
+      <section id="card-comparison" class="info-card comparison-card hidden">
+        <div class="card-header">
+          <h2>Bill Comparison</h2>
+          <span id="comparison-mismatch-tag" class="tag-alert hidden">MISMATCH DETECTED</span>
+        </div>
+        <div class="comparison-grid" id="comparison-grid"></div>
+        <p id="comparison-note" class="comparison-note"></p>
+      </section>
+
+      <!-- Live Conversation Transcript -->
+      <section class="transcript-panel" aria-live="polite">
+        <div id="transcript-list" class="transcript-list"></div>
+      </section>
+
+      <!-- 2-Retry Escape Hatch: Large Tap-to-Confirm Chips -->
+      <section id="fallback-chips" class="fallback-chips hidden">
+        <p class="fallback-title" id="fallback-title">Tap to confirm or retry by voice:</p>
+        <div id="fallback-chip-buttons" class="chip-grid"></div>
+      </section>
+
+      <!-- Conversation Voice Action Bar -->
+      <section class="conv-dock">
+        <button id="btn-conv-camera" class="btn-dock-sec" title="Upload Bill Photo" aria-label="Upload Bill Photo">📷</button>
+        <button id="btn-conv-mic" class="btn-dock-mic" aria-label="Tap to Speak">
+          🎤 <span id="conv-mic-label">Tap to Speak</span>
+        </button>
+        <button id="btn-conv-sample" class="btn-dock-sec" title="Load Sample Bill" aria-label="Load Sample Bill">🧾</button>
+      </section>
+
+      <!-- QA & Simulated Voice Panel (For Testing Edge Cases / Devices Without Mic) -->
+      <details class="tester-drawer">
+        <summary>🧪 Voice Input Fallback & Edge-Case Tester</summary>
+        <div class="tester-body">
+          <p class="tester-note">Primary input uses your live microphone above. Use these controls only to test without a mic or verify error recovery:</p>
+          <div class="manual-input-row">
+            <input type="text" id="manual-speech-input" placeholder="Type spoken phrase (Telugu / Hindi / English)..." />
+            <button id="btn-manual-send" class="btn-primary-sm">Send</button>
+          </div>
+          <div class="sim-buttons">
+            <button class="btn-sim" data-sim="high_bill_te">1. Telugu: High Current Bill</button>
+            <button class="btn-sim" data-sim="tenglish_amounts">2. Tenglish: Last 450, ఈ నెల 1800</button>
+            <button class="btn-sim" data-sim="correct_1850">3. Correct: 1800 కాదు, 1850</button>
+            <button class="btn-sim" data-sim="confirm_yes">4. Confirm: అవును / Yes</button>
+            <button class="btn-sim" data-sim="hindi_bill">Hindi: Bijli bill zyada aaya</button>
+            <button class="btn-sim btn-sim-warn" data-sim="test_noise">⚠️ Test Noise Retry</button>
+            <button class="btn-sim btn-sim-warn" data-sim="test_misheard">⚠️ Test 2x Misheard Chips</button>
+            <button class="btn-sim btn-sim-warn" data-sim="test_blurry">⚠️ Test Blurry Photo</button>
+            <button class="btn-sim" data-sim="test_certificate">Other Category: Income Certificate</button>
+          </div>
+        </div>
+      </details>
+    </main>
+
+    <!-- ==================== SCREEN 3: GRIEVANCE REVIEW ==================== -->
+    <main id="screen-review" class="screen">
+      <div class="section-heading">
+        <h2>Grievance Review & Confirmation</h2>
+        <p>Listen to the summary. Say <strong>“confirm”</strong>, <strong>“repeat”</strong>, <strong>“change”</strong>, or speak a correction (e.g. “1800 కాదు, 1850”).</p>
+      </div>
+
+      <section class="info-card">
+        <div class="card-header">
+          <h3 id="review-local-heading">Summary in Your Language</h3>
+          <button id="btn-review-replay" class="btn-chip-sm">🔊 Read Aloud</button>
+        </div>
+        <div id="review-local-summary" class="grievance-box local-box"></div>
+      </section>
+
+      <section class="info-card">
+        <div class="card-header">
+          <h3>Formal English Grievance (Official Format)</h3>
+          <span class="tag-verified">BILINGUAL READY</span>
+        </div>
+        <pre id="review-english-text" class="grievance-pre"></pre>
+      </section>
+
+      <div class="review-voice-bar">
+        <button id="btn-review-mic" class="btn-dock-mic">🎤 Speak Command or Edit</button>
+      </div>
+
+      <div class="review-actions">
+        <button id="btn-review-back" class="btn-secondary">← Back to Chat</button>
+        <button id="btn-review-confirm" class="btn-primary">✓ Confirm & Prepare Action Pack</button>
+      </div>
+    </main>
+
+    <!-- ==================== SCREEN 4: ACTION PACK ==================== -->
+    <main id="screen-action" class="screen">
+      <div class="action-hero">
+        <div>
+          <span id="case-status-badge" class="status-badge status-draft">STATUS: DRAFT</span>
+          <h2>Your Civic Action Pack</h2>
+        </div>
+        <button id="btn-action-speak" class="btn-outline-sm">🔊 Hear Next Steps</button>
+      </div>
+
+      <!-- Submission Pathway Card -->
+      <section class="info-card">
+        <h3>1. Official Submission Channel</h3>
+        <p id="action-authority-name" class="bold-text"></p>
+        <p id="action-channel-desc"></p>
+        <div class="action-btn-stack">
+          <button id="btn-print-grievance" class="btn-primary">📄 Export Bilingual Grievance (PDF / Print)</button>
+          <button id="btn-download-txt" class="btn-secondary">⬇️ Download Grievance Text (.txt)</button>
+          <a id="link-official-portal" href="https://www.apspdcl.in/" target="_blank" rel="noopener noreferrer" class="btn-outline-link">
+            🌐 Open Official DISCOM Portal ↗
+          </a>
+          <p class="helpline-note">Power outage emergency helpline: <strong>1912</strong> (billing disputes require written/portal grievance).</p>
+        </div>
+      </section>
+
+      <!-- Bilingual Counter Slip Card -->
+      <section id="counter-slip-card" class="info-card counter-slip">
+        <div class="card-header">
+          <h3>2. Office Visit Counter Slip (Bilingual)</h3>
+          <button id="btn-read-checklist" class="btn-chip-sm">🔊 Read Checklist</button>
+        </div>
+        <div id="counter-slip-content"></div>
+        <button id="btn-print-slip" class="btn-secondary full-width">🖨️ Print / Save Counter Slip PDF</button>
+      </section>
+
+      <!-- Honest Follow-Up & Tracking -->
+      <section class="info-card">
+        <h3>3. Case Tracking & Follow-Up</h3>
+        <p class="small-note">
+          Sahaya Vaani never fabricates official acknowledgement numbers. After submitting on the official portal or ERO counter, enter your real docket number below to mark this case <strong>Submitted</strong>.
+        </p>
+        <div class="docket-row">
+          <input type="text" id="input-docket" placeholder="Enter real docket / complaint no." />
+          <button id="btn-save-docket" class="btn-primary-sm">Mark Submitted</button>
+        </div>
+        <div class="followup-row">
+          <label class="checkbox-row">
+            <input type="checkbox" id="chk-reminder" />
+            <span>Save 7-day spoken follow-up reminder locally</span>
+          </label>
+        </div>
+      </section>
+
+      <button id="btn-new-case" class="btn-secondary full-width">↺ Start New Civic Request</button>
+    </main>
+  </div>
+
+  <!-- Consent Modal for Uploading Photos / Local Storage -->
+  <div id="modal-consent" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+    <div class="modal-card">
+      <h3 id="consent-title">Privacy & Consent</h3>
+      <p id="consent-desc">
+        Sahaya Vaani processes your bill photo locally in this browser to extract billing details. Nothing is uploaded to external servers without API keys. Do you consent to reading this image?
+      </p>
+      <div class="modal-actions">
+        <button id="btn-consent-cancel" class="btn-secondary">Cancel</button>
+        <button id="btn-consent-accept" class="btn-primary">I Consent</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Print Area for Clean PDF Export -->
+  <div id="print-area" class="print-only"></div>
+
+  <script src="voice.js"></script>
+  <script src="civic-engine.js"></script>
+  <script src="grievance.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
